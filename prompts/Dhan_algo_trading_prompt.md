@@ -1,47 +1,43 @@
-Below are **15 independent, copy-paste prompts** for Cursor or GitHub Copilot. Each prompt includes the common development requirements, so you can use any prompt independently without sending the Common Prompt separately.
+# **SRP AI – 15 Complete GitHub Repository Prompts**
 
-All 15 applications will have:
+Below are the 15 prompts with your exact GitHub username and numbered repository names.
 
-- Exactly four files: `main.py`, `.env`, `requirements.txt`, `README.md`.
-- Configurable BACKTEST, PAPER and LIVE modes.
-- Configurable capital, timeframe, instruments, indicators, entry/exit rules and risk management.
-- DhanHQ API integration using your installed DhanHQ Agent Skill.
-- AWS Linux VM deployment instructions for a 1 GB RAM machine.
-- No machine learning, deep learning, LLMs or predictive AI.
-- No futures trading.
+**GitHub profile:** [github.com/mynamerahulkumar](https://github.com/mynamerahulkumar?utm_source=chatgpt.com)
 
-# **Common requirements included in all 15 prompts**
+Each prompt contains:
 
-Each prompt instructs Copilot to:
+- Exact GitHub repository name and URL.
+- Complete strategy-specific requirements.
+- Indicators and trading timeframes.
+- Entry and exit conditions.
+- Risk management.
+- DhanHQ integration requirements.
+- Four-file project structure.
+- README documentation requirements.
+- Instructions to follow the Master Common Prompt.
 
-1. Read `.agents/skills/dhanhq/SKILL.md` and relevant references before coding.
-2. Use only verified DhanHQ SDK methods.
-3. Create exactly four files and no additional files or folders.
-4. Keep all strategy and execution settings configurable in `.env`.
-5. Implement BACKTEST, PAPER and LIVE modes, with PAPER as the default.
-6. Require explicit confirmation before LIVE orders.
-7. Calculate position sizes using risk, capital, available funds and actual instrument specifications.
-8. Include realistic trading costs, slippage, order handling, recovery and logging.
-9. Provide complete README documentation, including the full prompt used.
-10. Optimize for Python 3.10+ and approximately 1 GB RAM.
+**Important:** Keep your uploaded Master Common Prompt available in Cursor. Each strategy prompt below must be used together with it. This avoids maintaining 15 different copies of the same common engineering requirements.
 
-# **15 strategy prompts**
+## **01. EMA Crossover Algo Trading**
 
-## **1. EMA Crossover Algo Trading**
+GITHUB REPOSITORY
 
+`01srp-ai-ema-crossover`
 
+[Open GitHub repository](https://github.com/mynamerahulkumar/01srp-ai-ema-crossover?utm_source=chatgpt.com)
 
-Stock strategy
+# SRP AI – Strategy 01: EMA Crossover Algo Trading
 
-5-minute timeframe
+## GitHub Details
 
+Repository Name: 01srp-ai-ema-crossover\
+GitHub URL: [https://github.com/mynamerahulkumar/01srp-ai-ema-crossover](https://github.com/mynamerahulkumar/01srp-ai-ema-crossover)
 
+## Objective
 
-# Build Strategy 1: EMA Crossover Algo Trading Application
+Build a complete, independent, configurable EMA Crossover algorithmic trading application for NSE equity stocks using Python and DhanHQ API.
 
-Act as a senior Python algorithmic trading developer. Build a complete independent EMA Crossover trading application for NSE equity stocks using the DhanHQ API.
-
-Follow all common development requirements specified below.
+Act as a senior Python algorithmic trading developer and follow the complete SRP AI Master Common Prompt provided in the project context.
 
 ## Market
 
@@ -50,6 +46,10 @@ Follow all common development requirements specified below.
 - Intraday trading.
 - Long-only by default.
 
+## Timeframe
+
+5-minute candles.
+
 ## Indicators
 
 - EMA 9.
@@ -57,28 +57,20 @@ Follow all common development requirements specified below.
 - EMA 50.
 - ATR 14.
 
-## Timeframe
-
-5-minute candles.
-
-## Entry Rules
-
-Generate a BUY signal when:
+## BUY Entry Rules
 
 1. EMA 9 crosses above EMA 21 on a completed candle.
 2. Closing price is above EMA 50.
 3. No existing position exists in the instrument.
-4. Liquidity, trading time, available capital and risk checks pass.
+4. Liquidity, trading time, capital and risk checks pass.
 
 ## Exit Rules
-
-Exit when:
 
 1. EMA 9 crosses below EMA 21.
 2. Stop-loss is hit.
 3. Target is reached.
 4. Maximum holding period is reached.
-5. Intraday exit time is reached.
+5. Mandatory intraday exit time is reached.
 
 ## Risk Management
 
@@ -86,47 +78,83 @@ Exit when:
 - Target: 2R.
 - Optional trailing stop after 1R.
 - Maximum holding period: 12 candles.
-- Intraday exit by 15:15 IST.
-- Never widen the stop-loss.
+- Mandatory exit by 15:15 IST.
+- Never widen stop-loss.
 
-## Configurable Parameters
+## Configuration
 
-EMA periods, ATR period, ATR multiplier, target R multiple, timeframe, watchlist, capital, risk percentage, trading hours, maximum positions and maximum trades.
+Make the following configurable through .env:
 
-## Required Deliverables
+- EMA periods.
+- ATR period and multiplier.
+- Target R multiple.
+- Candle timeframe.
+- Stock watchlist.
+- Initial capital.
+- Risk percentage.
+- Trading hours.
+- Maximum positions.
+- Maximum trades per day.
 
-Implement the complete application in exactly:
+## Execution Modes
 
-- main.py
-- .env
-- requirements.txt
-- README.md
+Implement BACKTEST, PAPER and LIVE modes.\
+PAPER must be the default.\
+LIVE must require explicit confirmation.
 
-README must explain EMA crossover, calculations, example trades, entry/exit logic, backtesting, paper trading, live execution, P&L and charges, all functions, and deployment.
+## DhanHQ Integration
 
-Implement BACKTEST, PAPER and LIVE modes. PAPER must be default. LIVE requires explicit confirmation.
+Read the installed DhanHQ Agent Skill and relevant references. Use documented SDK methods only.
 
-Read `.agents/skills/dhanhq/SKILL.md` and relevant references before coding. Use documented DhanHQ methods only.
+Implement historical candles, market data, order placement, order verification, positions, funds and restart reconciliation wherever supported.
 
-Apply the common requirements for risk controls, realistic execution, order recovery, logging, low-memory optimization and AWS deployment. Save this complete prompt in README.md. Do not create any other files.
+## Mandatory Project Structure
 
-## **2. RSI Momentum Trading**
+Create exactly:
 
+1. main.py
+2. .env
+3. requirements.txt
+4. README.md
 
+Do not create any additional files or folders.
 
-Stock strategy
+## README Requirements
 
-5-minute timeframe
+Explain EMA crossover mathematics, indicator calculations, entry and exit logic, example trades, position sizing, charges, P&L, all functions, configuration, backtesting, paper trading, live execution and AWS Linux VM deployment.
 
+Include the complete Master Common Prompt and this complete strategy prompt in README.md.
 
+Apply all common safety, recovery, logging, low-memory and execution requirements.
 
-# Build Strategy 2: RSI Momentum Algo Trading Application
+Never fabricate historical data or profitability results.
 
-Build an independent rule-based RSI Momentum trading application for NSE liquid equity stocks using DhanHQ.
+## **02. RSI Momentum Trading**
+
+GITHUB REPOSITORY
+
+`02srp-ai-rsi-momentum`
+
+[Open GitHub repository](https://github.com/mynamerahulkumar/02srp-ai-rsi-momentum?utm_source=chatgpt.com)
+
+# SRP AI – Strategy 02: RSI Momentum Algo Trading
+
+## GitHub Details
+
+Repository Name: 02srp-ai-rsi-momentum\
+GitHub URL: [https://github.com/mynamerahulkumar/02srp-ai-rsi-momentum](https://github.com/mynamerahulkumar/02srp-ai-rsi-momentum)
+
+## Objective
+
+Build a complete independent rule-based RSI Momentum trading application for NSE liquid equity stocks using Python and DhanHQ.
+
+Follow the complete SRP AI Master Common Prompt.
 
 ## Market
 
-NSE liquid stocks, preferably NIFTY 50 constituents. Long-only by default.
+- NSE liquid equity stocks, preferably NIFTY 50 constituents.
+- Intraday trading.
+- Long-only by default.
 
 ## Timeframe
 
@@ -140,56 +168,79 @@ NSE liquid stocks, preferably NIFTY 50 constituents. Long-only by default.
 - ATR 14.
 - Volume SMA 20.
 
-## BUY Entry
+## BUY Entry Rules
 
 1. RSI crosses above 55.
-2. Stock price is above EMA 50.
+2. Closing price is above EMA 50.
 3. ADX is above 20.
-4. Current completed candle volume is greater than 1.2 times average volume.
+4. Completed candle volume is greater than 1.2 times average volume.
 5. No existing position and all risk checks pass.
 
-## Exit
+## Exit Rules
 
-- RSI falls below 45.
-- Stop-loss is hit.
-- Target is reached.
-- Maximum holding period or end-of-day exit is reached.
+1. RSI falls below 45.
+2. Stop-loss is hit.
+3. Target is reached.
+4. Maximum holding period is reached.
+5. Mandatory end-of-day exit.
 
 ## Risk Management
 
-- Initial SL: 1.5 × ATR.
+- Initial stop-loss: 1.5 × ATR.
 - Target: 2R.
 - Optional trailing stop after 1R.
-- Maximum holding: 12 candles.
-- Exit intraday by 15:15 IST.
+- Maximum holding period: 12 candles.
+- Intraday exit by 15:15 IST.
+- Never widen stop-loss.
 
 ## Configuration
 
-Expose RSI entry/exit thresholds, EMA period, ADX threshold, volume multiplier, ATR multiplier, target multiple, timeframe, watchlist, capital and risk settings in `.env`.
+Make RSI thresholds, EMA period, ADX threshold, volume multiplier, ATR period and multiplier, target multiple, timeframe, watchlist, capital, risk percentage and trading hours configurable through .env.
 
-Implement exactly four files: main.py, .env, requirements.txt and README.md.
+## Execution
 
-Implement BACKTEST, PAPER and LIVE modes. PAPER is the default. LIVE requires explicit confirmation.
+Implement BACKTEST, PAPER and LIVE.\
+PAPER must be default.\
+LIVE requires explicit confirmation.
 
-Read the installed DhanHQ skill and use only documented SDK methods. Include realistic costs, slippage, order verification, partial-fill handling, duplicate prevention, restart recovery and risk management.
+## DhanHQ Integration
 
-Document the strategy, formulas, example trades, all functions, performance metrics, deployment and complete prompt in README.md.
+Read the DhanHQ Agent Skill and use verified SDK methods only.
 
-Follow all common development requirements, including the Python 3.10+ and 1 GB RAM constraints. No additional files or folders.
+Implement realistic order execution, charges, slippage, position sizing, order verification, partial-fill handling, duplicate prevention and restart recovery.
 
-## **3. Supertrend Trading**
+## Project Structure
 
+Create exactly main.py, .env, requirements.txt and README.md.
 
+## README
 
-Stock strategy
+Explain RSI calculations, momentum identification, all indicators, entry/exit conditions, example trades, risk calculations, charges, functions, configuration, backtesting, paper trading, live trading and AWS deployment.
 
-5-minute timeframe
+Include the complete Master Common Prompt and this strategy-specific prompt.
 
+No additional files or folders. Do not fabricate market data or performance results.
 
+## **03. Supertrend Trading**
 
-# Build Strategy 3: Supertrend Algo Trading Application
+GITHUB REPOSITORY
 
-Build an independent Supertrend rule-based intraday trading application for NSE equity stocks using DhanHQ.
+`03srp-ai-supertrend`
+
+[Open GitHub repository](https://github.com/mynamerahulkumar/03srp-ai-supertrend?utm_source=chatgpt.com)
+
+# SRP AI – Strategy 03: Supertrend Algo Trading
+
+## GitHub Details
+
+Repository Name: 03srp-ai-supertrend\
+GitHub URL: [https://github.com/mynamerahulkumar/03srp-ai-supertrend](https://github.com/mynamerahulkumar/03srp-ai-supertrend)
+
+## Objective
+
+Build a complete independent Supertrend-based intraday trading application for NSE equity stocks using Python and DhanHQ.
+
+Follow the SRP AI Master Common Prompt.
 
 ## Market
 
@@ -201,59 +252,79 @@ NSE liquid equity stocks. Long-only by default.
 
 ## Indicators
 
-- Supertrend ATR period 10.
-- Supertrend multiplier 3.
+- Supertrend ATR period: 10.
+- Supertrend multiplier: 3.
 - EMA 50.
 - ATR 14.
 
-## BUY Entry
+## BUY Entry Rules
 
 1. Supertrend changes from bearish to bullish on a completed candle.
 2. Closing price is above EMA 50.
 3. No existing position exists.
-4. Instrument liquidity and risk checks pass.
+4. Liquidity, capital and risk checks pass.
 
-## Exit
+## Exit Rules
 
-- Supertrend changes from bullish to bearish.
-- Stop-loss is hit.
-- Target is reached.
-- End-of-day exit is reached.
+1. Supertrend changes from bullish to bearish.
+2. Stop-loss is hit.
+3. Target is reached.
+4. Mandatory intraday exit is reached.
 
 ## Risk Management
 
-- Initial stop-loss: Supertrend line, provided its distance from entry does not exceed configurable maximum ATR risk (default 1.5 ATR).
-- If the Supertrend line is too far away, skip the trade.
+- Initial stop-loss: Supertrend line.
+- Maximum initial stop distance: configurable, default 1.5 ATR.
+- Skip trades if the Supertrend line is too far away.
 - Target: 2R.
 - Trail using the Supertrend line.
-- Never move the stop-loss farther away.
-- Exit intraday by 15:15 IST.
+- Never widen stop-loss.
+- Exit by 15:15 IST.
 
 ## Configuration
 
-Make ATR period, multiplier, EMA period, maximum ATR risk, target multiple, timeframe, watchlist and risk settings configurable.
+Supertrend ATR period, multiplier, EMA period, maximum ATR risk, target multiple, timeframe, watchlist, capital, risk percentage and trading hours.
 
-Create exactly main.py, .env, requirements.txt and README.md.
+## Execution
 
-Implement BACKTEST, PAPER and LIVE modes, with PAPER default and explicit LIVE confirmation.
+Implement BACKTEST, PAPER and LIVE with PAPER default and explicit LIVE confirmation.
 
-Read the installed DhanHQ skill and use verified SDK methods only. Implement all common safety, execution, cost, logging, recovery, backtesting and AWS deployment requirements.
+## DhanHQ Integration
 
-Document every function, strategy calculation, example trade, configuration setting and complete prompt in README.md. No extra files or folders.
+Read the DhanHQ skill and use verified methods only. Implement market data, order execution, order verification, positions, funds and recovery wherever supported.
 
-## **4. Bollinger Band Mean Reversion**
+## Project Structure
 
+Exactly main.py, .env, requirements.txt and README.md.
 
+## README
 
-Stock strategy
+Explain Supertrend calculations, ATR, trend identification, example trades, entry/exit rules, risk management, functions, configuration, backtesting and AWS deployment.
 
-15-minute timeframe
+Include both the Master Common Prompt and this strategy prompt.
 
+No additional files or folders. Do not invent DhanHQ functionality or historical data.
 
+## **04. Bollinger Band Mean Reversion**
 
-# Build Strategy 4: Bollinger Band Mean Reversion Algo Trading Application
+GITHUB REPOSITORY
 
-Build a rule-based mean-reversion application for NSE liquid equity stocks using DhanHQ.
+`04srp-ai-bollinger-mean-reversion`
+
+[Open GitHub repository](https://github.com/mynamerahulkumar/04srp-ai-bollinger-mean-reversion?utm_source=chatgpt.com)
+
+# SRP AI – Strategy 04: Bollinger Band Mean Reversion
+
+## GitHub Details
+
+Repository Name: 04srp-ai-bollinger-mean-reversion\
+GitHub URL: [https://github.com/mynamerahulkumar/04srp-ai-bollinger-mean-reversion](https://github.com/mynamerahulkumar/04srp-ai-bollinger-mean-reversion)
+
+## Objective
+
+Build an independent rule-based Bollinger Band Mean Reversion application for NSE liquid equity stocks using DhanHQ.
+
+Follow the complete SRP AI Master Common Prompt.
 
 ## Market
 
@@ -265,66 +336,89 @@ NSE liquid equity stocks. Long-only by default.
 
 ## Indicators
 
-- Bollinger Bands: 20 periods, 2 standard deviations.
+- Bollinger Bands: 20 periods.
+- Standard deviation: 2.
 - RSI 14.
 - ADX 14.
 - ATR 14.
 
-## BUY Entry
+## BUY Entry Rules
 
 1. Previous completed candle closes below its lower Bollinger Band.
 2. Current completed candle closes back above its lower Bollinger Band.
 3. RSI is below 35.
 4. ADX is below 20.
-5. All liquidity and risk checks pass.
+5. Liquidity and risk checks pass.
 
-## Exit
+## Exit Rules
 
-- Price reaches the middle Bollinger Band.
-- Stop-loss is hit.
-- Maximum holding period is reached.
-- End-of-day exit is reached.
+1. Price reaches the middle Bollinger Band.
+2. Stop-loss is hit.
+3. Maximum holding period is reached.
+4. Mandatory end-of-day exit.
 
 ## Risk Management
 
 - Stop-loss: 1.5 × ATR.
-- Target: middle Bollinger Band, only when it offers a positive reward and meets the configurable minimum reward-risk requirement.
+- Target: middle Bollinger Band, only when it offers positive reward and meets configurable minimum reward-risk requirements.
 - Maximum holding period: 8 completed candles.
-- Intraday exit by 15:15 IST.
+- Exit by 15:15 IST.
 
 ## Configuration
 
-Bollinger period, standard deviation, RSI threshold, ADX threshold, ATR multiplier, target settings, timeframe, watchlist and capital/risk settings must be configurable.
+Bollinger period, standard deviation, RSI threshold, ADX threshold, ATR multiplier, target settings, timeframe, watchlist, capital and risk percentage.
 
-Implement exactly four files: main.py, .env, requirements.txt and README.md.
+## Execution
 
-Support BACKTEST, PAPER and LIVE. PAPER default; LIVE requires explicit confirmation.
+BACKTEST, PAPER and LIVE. PAPER default. LIVE requires explicit confirmation.
 
-Use the installed DhanHQ skill, verified SDK methods and all common requirements for safe execution, realistic costs, position recovery, low memory and AWS deployment.
+## DhanHQ Integration
 
-README must explain mean reversion, calculations, entry/exit examples, backtesting, all functions and deployment. Save this prompt in README.md. Do not create additional files or folders.
+Use verified SDK methods. Implement realistic charges, slippage, order verification, partial-fill handling, risk controls and restart recovery.
 
-## **5. Opening Range Breakout (ORB)**
+## Project Structure
 
+Create exactly main.py, .env, requirements.txt and README.md.
 
+## README
 
-Stock strategy
+Explain mean reversion, Bollinger calculations, example trades, entry/exit rules, risk calculations, all functions, configuration, backtesting and AWS deployment.
 
-5-minute timeframe
+Include the complete common prompt and this strategy prompt.
 
+No additional files or folders.
 
+## **05. Opening Range Breakout (ORB)**
 
-# Build Strategy 5: Opening Range Breakout Algo Trading Application
+GITHUB REPOSITORY
 
-Build a rule-based Opening Range Breakout application for NSE liquid NIFTY 50 equity stocks using DhanHQ.
+`05srp-ai-opening-range-breakout`
 
-## Timeframe
+[Open GitHub repository](https://github.com/mynamerahulkumar/05srp-ai-opening-range-breakout?utm_source=chatgpt.com)
 
-5-minute candles.
+# SRP AI – Strategy 05: Opening Range Breakout
+
+## GitHub Details
+
+Repository: 05srp-ai-opening-range-breakout\
+URL: [https://github.com/mynamerahulkumar/05srp-ai-opening-range-breakout](https://github.com/mynamerahulkumar/05srp-ai-opening-range-breakout)
+
+## Objective
+
+Build a complete rule-based Opening Range Breakout application for NSE liquid NIFTY 50 stocks using Python and DhanHQ.
+
+Follow the complete SRP AI Master Common Prompt.
+
+## Market and timeframe
+
+- NSE liquid NIFTY 50 equity stocks.
+- Intraday trading.
+- 5-minute candles.
+- Long-only by default.
 
 ## Opening Range
 
-09:15–09:30 IST.
+09:15–09:30 IST. Calculate opening range high and low using completed candles in this period.
 
 ## Indicators
 
@@ -336,7 +430,7 @@ Build a rule-based Opening Range Breakout application for NSE liquid NIFTY 50 eq
 
 ## BUY Entry
 
-1. Completed candle closes above the opening range high.
+1. Completed candle closes above opening range high.
 2. Price is above VWAP.
 3. Price is above EMA 20.
 4. Volume exceeds 1.5 times average volume.
@@ -348,44 +442,68 @@ Build a rule-based Opening Range Breakout application for NSE liquid NIFTY 50 eq
 2. Price is below VWAP and EMA 20.
 3. Volume confirmation passes.
 
-Short-selling must be disabled by default and only enabled when broker-supported product and intraday rules are verified.
+Short selling must be disabled by default and enabled only after verifying broker-supported intraday product and short-selling rules.
 
 ## Exit and Risk
 
-- Initial SL: opposite opening range boundary, only if distance is within configurable maximum ATR risk (default 1.5 ATR); otherwise skip.
+- Initial SL: opposite opening range boundary.
+- Maximum permitted SL distance: configurable, default 1.5 ATR.
+- Skip trades if stop distance exceeds maximum risk.
 - Target: 2R.
 - Maximum 2 trades per stock per day.
-- Exit intraday by 15:15 IST.
+- Exit by 15:15 IST.
 
 ## Configuration
 
-Opening range start/end, entry window, volume multiplier, EMA period, ATR settings, maximum risk, target multiple, watchlist and capital/risk settings.
+Opening range start/end, entry window, volume multiplier, EMA period, ATR settings, maximum risk, target multiple, watchlist, capital and risk percentage.
 
-Create exactly four files: main.py, .env, requirements.txt and README.md.
+## Execution
 
-Implement BACKTEST, PAPER and LIVE modes. PAPER default, LIVE confirmation mandatory.
+Implement BACKTEST, PAPER and LIVE. PAPER default. LIVE requires explicit confirmation.
 
-Read the installed DhanHQ skill and use documented APIs. Apply all common execution, cost, risk, recovery, logging and AWS deployment requirements.
+## DhanHQ Integration
 
-README must explain opening-range calculation, entry/exit, example trades, backtesting, functions and deployment. Include the full prompt. No additional files or folders.
+Read the installed DhanHQ skill. Use verified API methods. Implement realistic execution, costs, slippage, order verification, recovery and logging.
 
-## **6. VWAP Pullback Trading**
+## Project Structure
 
+Exactly main.py, .env, requirements.txt and README.md.
 
+## README
 
-Stock strategy
+Explain opening-range calculations, breakout identification, VWAP and EMA confirmation, worked trades, entry/exit logic, risk management, configuration, all functions, backtesting and AWS deployment.
 
-5-minute timeframe
+Include the complete Master Common Prompt and this strategy prompt.
 
+No additional files or folders. Never fabricate historical data or results.
 
+## **06. VWAP Pullback Trading**
 
-# Build Strategy 6: VWAP Pullback Algo Trading Application
+GITHUB REPOSITORY
 
-Build a rule-based VWAP pullback trading application for NSE liquid equity stocks using DhanHQ.
+`06srp-ai-vwap-pullback`
 
-## Timeframe
+[Open GitHub repository](https://github.com/mynamerahulkumar/06srp-ai-vwap-pullback?utm_source=chatgpt.com)
 
-5-minute candles.
+# SRP AI – Strategy 06: VWAP Pullback Algo Trading
+
+## GitHub Details
+
+Repository: 06srp-ai-vwap-pullback\
+URL: [https://github.com/mynamerahulkumar/06srp-ai-vwap-pullback](https://github.com/mynamerahulkumar/06srp-ai-vwap-pullback)
+
+## Objective
+
+Build an independent rule-based VWAP Pullback trading application for NSE liquid equity stocks using Python and DhanHQ.
+
+Follow the complete SRP AI Master Common Prompt.
+
+## Market and timeframe
+
+- NSE liquid equity stocks.
+- Intraday trading.
+- 5-minute candles.
+- Long-only by default.
 
 ## Indicators
 
@@ -399,21 +517,19 @@ Build a rule-based VWAP pullback trading application for NSE liquid equity stock
 
 1. Price is above session VWAP.
 2. Price is above EMA 20.
-3. Price pulls back toward VWAP or EMA 20.
+3. Price pulls back towards VWAP or EMA 20 within configurable tolerance.
 4. A completed bullish candle confirms the bounce.
 5. RSI is above 50.
 6. Volume and liquidity checks pass.
 
 ## Optional SHORT Entry
 
-Use the inverse conditions:
+1. Price is below VWAP and EMA 20.
+2. Price pulls back towards either reference level.
+3. A completed bearish candle confirms rejection.
+4. RSI is below 50.
 
-- Price below VWAP and EMA 20.
-- Pullback toward either reference level.
-- Bearish completed candle.
-- RSI below 50.
-
-Disabled by default; only enable if broker-supported short selling is verified.
+Short selling is disabled by default. Verify broker support before enabling it.
 
 ## Exit and Risk
 
@@ -421,41 +537,62 @@ Disabled by default; only enable if broker-supported short selling is verified.
 - Target: 2R.
 - Optional trailing stop after 1R.
 - Maximum holding: 12 candles.
-- Intraday exit by 15:15 IST.
+- Exit by 15:15 IST.
+- Never widen stop-loss.
 
 ## Configuration
 
-VWAP settings, EMA, RSI, ATR, volume multiplier, pullback tolerance, stop-loss, target, timeframe and watchlist must be configurable.
+VWAP settings, EMA, RSI, ATR, volume multiplier, pullback tolerance, stop-loss, target, timeframe, watchlist, capital and risk settings.
 
-Create exactly four files: main.py, .env, requirements.txt and README.md.
+## Execution
 
-Support BACKTEST, PAPER and LIVE, with PAPER default and LIVE confirmation.
+BACKTEST, PAPER and LIVE. PAPER default. LIVE confirmation mandatory.
 
-Read DhanHQ skill and relevant references. Use only verified SDK methods. Implement all common safety, trading costs, order handling, logging, recovery and AWS requirements.
+## DhanHQ Integration
 
-Document formulas, examples, all functions, configuration and deployment in README.md. Include the complete prompt. Do not create extra files or folders.
+Use verified methods only. Implement realistic execution, costs, slippage, position sizing, order verification, partial fills, recovery and logging.
 
-## **7. MACD Swing Trading**
+## Project Structure
 
+Exactly main.py, .env, requirements.txt and README.md.
 
+## README
 
-Stock strategy
+Explain VWAP calculations, pullback identification, worked trades, entry/exit conditions, all functions, configuration, backtesting, paper trading, live trading and AWS deployment.
 
-Daily timeframe
+Include the full Master Common Prompt and this strategy-specific prompt.
 
+No additional files or folders.
 
+## **07. MACD Swing Trading**
 
-# Build Strategy 7: MACD Swing Trading Application
+GITHUB REPOSITORY
 
-Build a rule-based positional equity trading application for NSE stocks using DhanHQ.
+`07srp-ai-macd-swing-trading`
 
-## Market
+[Open GitHub repository](https://github.com/mynamerahulkumar/07srp-ai-macd-swing-trading?utm_source=chatgpt.com)
 
-NSE liquid NIFTY 100 equity stocks.
+# SRP AI – Strategy 07: MACD Swing Trading
 
-## Timeframe
+## GitHub Details
 
-Daily candles.
+Repository: 07srp-ai-macd-swing-trading\
+URL: [https://github.com/mynamerahulkumar/07srp-ai-macd-swing-trading](https://github.com/mynamerahulkumar/07srp-ai-macd-swing-trading)
+
+## Objective
+
+Build an independent rule-based positional equity trading application for NSE stocks using DhanHQ.
+
+Follow the complete SRP AI Master Common Prompt.
+
+## Market and timeframe
+
+- NSE liquid NIFTY 100 equity stocks.
+- Daily candles.
+- Positional swing trading.
+- Delivery/CNC only.
+- No overnight short positions.
+- Maximum 5 open positions.
 
 ## Indicators
 
@@ -475,10 +612,11 @@ Daily candles.
 
 ## Exit
 
-- MACD crosses below signal line.
-- Daily close falls below SMA 50.
-- Stop-loss is hit.
-- Target or maximum holding period is reached.
+1. MACD crosses below its signal line.
+2. Daily close falls below SMA 50.
+3. Stop-loss is hit.
+4. Target is reached.
+5. Maximum holding period is reached.
 
 ## Risk Management
 
@@ -487,44 +625,61 @@ Daily candles.
 - Optional trailing stop after 1.5R.
 - Maximum holding period: 30 trading sessions.
 - Delivery/CNC only.
-- No overnight short positions.
-- Maximum 5 open positions.
+- Maximum 5 positions.
+- Never widen stop-loss.
 
 ## Configuration
 
-MACD periods, EMA/SMA periods, RSI threshold, ATR multiplier, target multiple, maximum holding period, watchlist, capital and risk settings.
+MACD periods, EMA/SMA periods, RSI threshold, ATR multiplier, target multiple, holding period, watchlist, capital and risk percentage.
 
-Create exactly four files: main.py, .env, requirements.txt and README.md.
+## Execution
 
-Implement BACKTEST, PAPER and LIVE modes. PAPER default, explicit LIVE confirmation.
+Implement BACKTEST, PAPER and LIVE. PAPER default. LIVE confirmation mandatory.
 
-Read DhanHQ skill and verify product types and historical data support. Use only documented SDK methods.
+## DhanHQ Integration
 
-Apply all common requirements for risk, costs, recovery, logging, low-memory operation and AWS deployment.
+Verify delivery product types and historical data support. Use documented SDK methods. Implement realistic charges, execution, recovery and logging.
 
-README must explain swing trading, calculations, example trades, delivery execution, all functions, configuration and deployment. Include the full prompt. No extra files or folders.
+## Project Structure
 
-## **8. Donchian Channel Breakout**
+Exactly main.py, .env, requirements.txt and README.md.
 
+## README
 
+Explain MACD swing trading, indicator calculations, worked trades, delivery execution, risk management, configuration, all functions, backtesting and AWS deployment.
 
-Stock strategy
+Include both complete prompts.
 
-Daily timeframe
+No additional files or folders. Do not claim profitability without actual backtest results.
 
+## **08. Donchian Channel Breakout**
 
+GITHUB REPOSITORY
 
-# Build Strategy 8: Donchian Channel Breakout Algo Trading Application
+`08srp-ai-donchian-breakout`
 
-Build a rule-based Donchian Channel breakout swing trading application for NSE liquid stocks using DhanHQ.
+[Open GitHub repository](https://github.com/mynamerahulkumar/08srp-ai-donchian-breakout?utm_source=chatgpt.com)
 
-## Market
+# SRP AI – Strategy 08: Donchian Channel Breakout
 
-NSE liquid NIFTY 100 stocks.
+## GitHub Details
 
-## Timeframe
+Repository: 08srp-ai-donchian-breakout\
+URL: [https://github.com/mynamerahulkumar/08srp-ai-donchian-breakout](https://github.com/mynamerahulkumar/08srp-ai-donchian-breakout)
 
-Daily candles.
+## Objective
+
+Build an independent rule-based Donchian Channel Breakout swing trading application for NSE liquid stocks using DhanHQ.
+
+Follow the complete SRP AI Master Common Prompt.
+
+## Market and timeframe
+
+- NSE liquid NIFTY 100 stocks.
+- Daily candles.
+- Delivery/CNC only.
+- Maximum 5 positions.
+- No overnight short positions.
 
 ## Indicators
 
@@ -536,62 +691,82 @@ Daily candles.
 
 ## BUY Entry
 
-1. Completed daily candle closes above the previous 20-session Donchian high.
+1. Completed daily candle closes above previous 20-session Donchian high.
 2. Price is above EMA 50.
 3. Volume is greater than 1.5 times average volume.
-4. Instrument liquidity and risk checks pass.
+4. Liquidity and risk checks pass.
 
-Use the previous 20 completed sessions for the breakout calculation, excluding the current candle to avoid look-ahead bias.
+Use the previous 20 completed sessions for the breakout calculation, excluding the current candle to prevent look-ahead bias.
 
 ## Exit
 
-- Daily close falls below the previous 10-session Donchian low.
-- Stop-loss is hit.
-- Target or maximum holding period is reached.
+1. Daily close falls below previous 10-session Donchian low.
+2. Stop-loss is hit.
+3. Target is reached.
+4. Maximum holding period is reached.
 
 ## Risk Management
 
 - Initial SL: 2 × ATR.
 - Target: 3R.
-- Trail using the previous 10-session Donchian low.
+- Trail using previous 10-session Donchian low.
 - Never widen stop-loss.
-- Maximum holding period: 40 sessions.
+- Maximum holding period: 40 trading sessions.
 - Delivery/CNC only.
 - Maximum 5 positions.
 
 ## Configuration
 
-Entry and exit periods, EMA, ATR, volume threshold, target multiple, watchlist, holding period and risk settings.
+Entry and exit periods, EMA period, ATR settings, volume threshold, target multiple, watchlist, holding period, capital and risk settings.
 
-Create exactly four files: main.py, .env, requirements.txt and README.md.
+## Execution
 
-Implement BACKTEST, PAPER and LIVE with PAPER default and explicit LIVE confirmation.
+BACKTEST, PAPER and LIVE. PAPER default and explicit LIVE confirmation.
 
-Read DhanHQ skill and use verified SDK methods. Apply all common development, execution, cost, safety, recovery and AWS deployment requirements.
+## DhanHQ Integration
 
-README must explain channel calculations, example trades, all functions, backtesting and deployment. Include this complete prompt. Do not create extra files or folders.
+Use verified SDK methods and implement realistic execution, charges, slippage, order verification and restart recovery.
 
-# **Options trading strategies**
+## Project Structure
 
-For all options strategies, validate current contract specifications, expiry, lot size, liquidity, margin and order execution support. Never assume historical option-chain data exists.
+Exactly main.py, .env, requirements.txt and README.md.
 
-## **9. CE/PE Momentum Buying**
+## README
 
+Explain Donchian calculations, breakout identification, worked trades, entry/exit rules, position sizing, functions, configuration, backtesting and AWS deployment.
 
+Include the Master Common Prompt and this complete strategy prompt.
 
-Options strategy
+No additional files or folders.
 
-5-minute underlying timeframe
+## **09. CE/PE Momentum Buying**
 
+GITHUB REPOSITORY
 
+`09srp-ai-options-momentum-buying`
 
-# Build Strategy 9: CE/PE Momentum Buying Application
+[Open GitHub repository](https://github.com/mynamerahulkumar/09srp-ai-options-momentum-buying?utm_source=chatgpt.com)
 
-Build a rule-based options buying application using DhanHQ for NIFTY, BANKNIFTY and eligible NSE stock options.
+# SRP AI – Strategy 09: CE/PE Momentum Buying
 
-Do not trade futures.
+## GitHub Details
 
-## Underlying Timeframe
+Repository: 09srp-ai-options-momentum-buying\
+URL: [https://github.com/mynamerahulkumar/09srp-ai-options-momentum-buying](https://github.com/mynamerahulkumar/09srp-ai-options-momentum-buying)
+
+## Objective
+
+Build an independent rule-based options buying application for NIFTY, BANKNIFTY and eligible NSE stock options using DhanHQ.
+
+Follow the complete SRP AI Master Common Prompt. No futures trading.
+
+## Market
+
+- NIFTY options.
+- BANKNIFTY options.
+- Eligible NSE stock options.
+
+## Underlying timeframe
 
 5-minute candles.
 
@@ -603,73 +778,98 @@ Do not trade futures.
 - RSI 14.
 - ADX 14.
 
-## CE BUY Signal
+## CE BUY Entry
 
 1. EMA 9 is above EMA 21.
 2. Underlying price is above VWAP.
 3. RSI is above 55.
 4. ADX is above 20.
-5. Completed-candle confirmation and liquidity checks pass.
+5. Completed-candle confirmation passes.
+6. Option liquidity checks pass.
 
-## PE BUY Signal
+## PE BUY Entry
 
 1. EMA 9 is below EMA 21.
 2. Underlying price is below VWAP.
 3. RSI is below 45.
 4. ADX is above 20.
-5. Completed-candle confirmation and liquidity checks pass.
+5. Completed-candle confirmation passes.
+6. Option liquidity checks pass.
 
 ## Contract Selection
 
 - ATM or one-strike ITM.
-- Configurable delta range: 0.45–0.60, when reliable delta data is available.
+- Configurable delta range: 0.45–0.60, when reliable data is available.
 - Validate expiry, lot size, volume, open interest and bid-ask spread.
-- Avoid illiquid contracts and excessive spreads.
+- Avoid illiquid contracts.
 
 ## Risk Management
 
 - Stop-loss: 25% of entry premium.
 - Target: 40% of entry premium.
 - Exit on opposite underlying signal.
-- Exit intraday by 15:15 IST.
+- Mandatory exit by 15:15 IST.
 - Maximum one directional position per underlying by default.
-- Position sizing based on premium risk, lot size and available capital.
+- Position sizing based on premium risk, actual lot size and available capital.
 
 ## Configuration
 
-Underlying watchlist, expiry selection, strike selection, delta range, timeframe, indicator periods, premium stop-loss, target, capital, risk and trading hours.
+Underlying watchlist, expiry, strike selection, delta range, timeframe, indicator periods, premium SL, target, capital and risk.
 
-Create exactly four files: main.py, .env, requirements.txt and README.md.
+## Execution
 
-Implement BACKTEST, PAPER and LIVE. PAPER default; LIVE requires explicit confirmation.
+BACKTEST, PAPER and LIVE. PAPER default. LIVE requires explicit confirmation.
 
-Read DhanHQ skill and verify options instrument, order, quote and position methods. Apply all common safety, execution, costs, recovery, logging and AWS requirements.
+## DhanHQ Integration
 
-README must include an example CE and PE trade, premium calculations, option charges, functions, backtesting limitations and deployment. Include full prompt. No extra files or folders.
+Verify option instrument, quote, order and position methods. Never fabricate historical option prices.
+
+## Project Structure
+
+Exactly main.py, .env, requirements.txt and README.md.
+
+## README
+
+Explain CE/PE selection, premium calculations, example trades, charges, risk management, functions, configuration, backtesting limitations and deployment.
+
+Include both complete prompts.
+
+No additional files or folders.
 
 ## **10. Long Straddle**
 
+GITHUB REPOSITORY
 
+`10srp-ai-long-straddle`
 
-Options strategy
+[Open GitHub repository](https://github.com/mynamerahulkumar/10srp-ai-long-straddle?utm_source=chatgpt.com)
 
-15-minute timeframe
+# SRP AI – Strategy 10: Long Straddle Options Trading
 
+## GitHub Details
 
+Repository: 10srp-ai-long-straddle\
+URL: [https://github.com/mynamerahulkumar/10srp-ai-long-straddle](https://github.com/mynamerahulkumar/10srp-ai-long-straddle)
 
-# Build Strategy 10: Long Straddle Options Trading Application
+## Objective
 
-Build a rule-based Long Straddle application for NIFTY and eligible NSE stock options using DhanHQ.
+Build an independent rule-based Long Straddle application for NIFTY and eligible NSE stock options using DhanHQ.
+
+Follow the complete SRP AI Master Common Prompt. No futures trading.
 
 ## Strategy
 
-Buy one ATM CE and one ATM PE of the same underlying and expiry.
+Buy:
+
+- One ATM CE.
+- One ATM PE.
+- Both must have the same underlying and expiry.
 
 ## Timeframe
 
 15-minute underlying candles.
 
-## Indicators and Conditions
+## Indicators and Inputs
 
 - ATR 14.
 - Recent trading range.
@@ -677,59 +877,81 @@ Buy one ATM CE and one ATM PE of the same underlying and expiry.
 - Volatility expansion confirmation.
 - Configurable consolidation thresholds.
 
-## Entry
+## Entry Rules
 
 1. Detect a sufficiently narrow consolidation range.
-2. Detect a subsequent confirmed volatility expansion or breakout condition.
+2. Detect subsequent confirmed volatility expansion or breakout.
 3. Select ATM CE and PE with the same valid expiry.
 4. Validate both legs' liquidity, premium, spread, lot size and margin.
-5. Execute only when the combined debit and risk are within limits.
+5. Enter only when combined debit and total risk are within configured limits.
 
-## Exit and Risk
+## Exit and Risk Management
 
-- Calculate combined entry debit.
+- Combined entry debit calculated from actual fills.
 - Stop-loss: 25% loss of combined debit.
 - Target: 40% gain on combined debit.
 - Maximum holding: 12 completed 15-minute candles.
-- Exit intraday by 15:15 IST.
+- Mandatory exit by 15:15 IST.
 
 ## Multi-Leg Safety
 
-- Track each leg independently.
-- Handle partial fills.
-- Do not assume both legs execute together.
-- Define safe recovery and emergency exit if only one leg fills.
-- Calculate total payoff using actual executed prices and quantities.
+1. Track each leg independently.
+2. Handle partial fills.
+3. Never assume both legs execute together.
+4. Implement safe recovery and emergency exit if only one leg fills.
+5. Calculate combined P&L from actual executed prices and quantities.
+6. Validate maximum possible loss and margin.
 
 ## Configuration
 
-Underlying, expiry, ATM selection, consolidation thresholds, ATR period, combined debit limits, SL, target, maximum holding period, capital and risk settings.
+Underlying, expiry, ATM selection, consolidation thresholds, ATR period, combined debit limits, SL, target, holding period, capital and risk.
 
-Create exactly four files: main.py, .env, requirements.txt and README.md.
+## Execution
 
-Implement BACKTEST, PAPER and LIVE, with PAPER default and explicit LIVE confirmation.
+BACKTEST, PAPER and LIVE. PAPER default and explicit LIVE confirmation.
 
-Read DhanHQ skill and verify actual API support for both legs and historical data. Do not fabricate historical option prices.
+## DhanHQ Integration
 
-Follow all common requirements. README must explain straddle payoff, example trades, maximum loss, charges, execution, functions and deployment. Include full prompt. No additional files or folders.
+Verify actual API support for both legs and historical data. Do not fabricate historical option prices.
+
+## Project Structure
+
+Exactly main.py, .env, requirements.txt and README.md.
+
+## README
+
+Explain straddle payoff, maximum loss, worked examples, charges, execution, all functions, configuration and backtesting limitations.
+
+Include the complete Master Common Prompt and this strategy prompt.
+
+No additional files or folders.
 
 ## **11. Long Strangle**
 
+GITHUB REPOSITORY
 
+`11srp-ai-long-strangle`
 
-Options strategy
+[Open GitHub repository](https://github.com/mynamerahulkumar/11srp-ai-long-strangle?utm_source=chatgpt.com)
 
-15-minute timeframe
+# SRP AI – Strategy 11: Long Strangle Options Trading
 
+## GitHub Details
 
+Repository: 11srp-ai-long-strangle\
+URL: [https://github.com/mynamerahulkumar/11srp-ai-long-strangle](https://github.com/mynamerahulkumar/11srp-ai-long-strangle)
 
-# Build Strategy 11: Long Strangle Options Trading Application
+## Objective
 
-Build an independent rule-based Long Strangle options application using DhanHQ.
+Build an independent rule-based Long Strangle options trading application using DhanHQ.
+
+Follow the complete SRP AI Master Common Prompt. No futures trading.
 
 ## Market
 
-NIFTY, BANKNIFTY and eligible NSE stock options.
+- NIFTY options.
+- BANKNIFTY options.
+- Eligible NSE stock options.
 
 ## Timeframe
 
@@ -745,64 +967,88 @@ Buy:
 
 ## Contract Selection
 
-- Target absolute delta: 0.25–0.35 for each leg, when reliable delta data is available.
+- Target absolute delta: 0.25–0.35 for each leg, when reliable data is available.
 - Configurable strike distance.
 - Validate expiry, lot size, liquidity, bid-ask spread, premium and margin.
+- Avoid illiquid contracts.
 
 ## Entry Conditions
 
 1. Detect consolidation using ATR 14 and recent price ranges.
-2. Confirm volatility expansion or breakout conditions.
+2. Confirm volatility expansion or breakout.
 3. Check combined option premium and liquidity.
-4. Validate that both legs can be executed within configured risk limits.
+4. Validate both legs against configured risk limits.
 
-## Exit and Risk
+## Exit and Risk Management
 
 - Combined debit-based stop-loss: 25%.
 - Combined debit-based target: 50%.
-- Maximum holding period: 12 completed 15-minute candles.
-- Intraday exit by 15:15 IST.
+- Maximum holding: 12 completed 15-minute candles.
+- Mandatory intraday exit by 15:15 IST.
 
-## Execution Safety
+## Multi-Leg Execution Safety
 
-- Track CE and PE separately.
-- Handle partial fills.
-- Never leave an unintended naked position without a defined recovery procedure.
-- Calculate combined P&L from actual fills.
+1. Track CE and PE separately.
+2. Handle partial fills and rejected orders.
+3. Never leave unintended naked positions.
+4. Implement emergency recovery.
+5. Calculate combined P&L from actual fills.
+6. Validate margin and maximum loss.
 
 ## Configuration
 
 Underlying, expiry, strike selection, delta range, ATR, consolidation thresholds, premium limit, SL, target, capital and risk.
 
-Create exactly four files: main.py, .env, requirements.txt and README.md.
+## Execution
 
-Support BACKTEST, PAPER and LIVE. PAPER default and explicit LIVE confirmation.
+BACKTEST, PAPER and LIVE. PAPER default. LIVE confirmation mandatory.
 
-Read the DhanHQ skill and verify supported methods. Never invent historical option-chain data or prices.
+## DhanHQ Integration
 
-Follow all common requirements for realistic execution, costs, recovery, logging, low memory and AWS deployment. Explain payoff, example trade, risk, charges and all functions in README. Include complete prompt. No extra files or folders.
+Use documented SDK methods. Never fabricate historical option-chain data or prices.
+
+## Project Structure
+
+Exactly main.py, .env, requirements.txt and README.md.
+
+## README
+
+Explain strangle payoff, maximum loss, worked examples, charges, multi-leg execution, functions, configuration, historical data limitations and AWS deployment.
+
+Include both complete prompts.
+
+No additional files or folders.
 
 ## **12. Bull Call Spread / Bear Put Spread**
 
+GITHUB REPOSITORY
 
+`12srp-ai-bull-call-bear-put-spread`
 
-Options strategy
+[Open GitHub repository](https://github.com/mynamerahulkumar/12srp-ai-bull-call-bear-put-spread?utm_source=chatgpt.com)
 
-15-minute timeframe
+# SRP AI – Strategy 12: Bull Call Spread and Bear Put Spread
 
+## GitHub Details
 
+Repository: 12srp-ai-bull-call-bear-put-spread\
+URL: [https://github.com/mynamerahulkumar/12srp-ai-bull-call-bear-put-spread](https://github.com/mynamerahulkumar/12srp-ai-bull-call-bear-put-spread)
 
-# Build Strategy 12: Bull Call Spread and Bear Put Spread Application
+## Objective
 
-Build a rule-based defined-risk options spread trading application using DhanHQ.
+Build an independent rule-based defined-risk debit spread options trading application using DhanHQ.
+
+Follow the complete SRP AI Master Common Prompt. Do not implement futures.
 
 ## Market
 
-NIFTY, BANKNIFTY and eligible NSE stock options.
+- NIFTY options.
+- BANKNIFTY options.
+- Eligible NSE stock options.
 
-## Underlying Timeframe
+## Timeframe
 
-15-minute candles.
+15-minute underlying candles.
 
 ## Indicators
 
@@ -827,7 +1073,7 @@ NIFTY, BANKNIFTY and eligible NSE stock options.
 4. Buy ATM or slightly ITM PE.
 5. Sell a lower-strike PE with the same expiry.
 
-## Payoff and Risk
+## Payoff and Risk Calculations
 
 Calculate:
 
@@ -840,49 +1086,76 @@ Calculate:
 
 For debit spreads:
 
-- Maximum loss = net debit × quantity multiplier.
-- Maximum profit = (spread width − net debit) × quantity multiplier, subject to contract specifications.
+Maximum loss = Net debit × quantity multiplier.
 
-## Exit
+Maximum profit = (Spread width − Net debit) × quantity multiplier.
 
-- Stop-loss: 50% of the initial maximum possible loss.
+Use actual contract specifications and lot sizes.
+
+## Exit and Risk Management
+
+- Stop-loss: 50% of initial maximum possible loss.
 - Target: 50% of maximum possible profit.
 - Exit before expiry according to configurable time.
 - Close both legs safely.
+- Never leave unintended naked positions.
 
 ## Configuration
 
 Underlying, expiry, strike selection, spread width, EMA periods, RSI thresholds, stop-loss, target, capital and risk.
 
-Create exactly four files: main.py, .env, requirements.txt and README.md.
+## Execution
 
-Implement BACKTEST, PAPER and LIVE with PAPER default and explicit LIVE confirmation.
+Implement BACKTEST, PAPER and LIVE. PAPER default. LIVE requires explicit confirmation.
 
-Read DhanHQ skill and verify spread order capabilities. Handle partial fills and never leave unintended naked positions.
+## DhanHQ Integration
 
-Follow all common requirements. Document payoff diagrams or calculations, example spreads, charges, functions, backtesting and AWS deployment. Include the complete prompt in README. No extra files or folders.
+Verify spread order capabilities, margin, instrument specifications and execution support.
+
+Handle partial fills, rejected orders, multi-leg recovery and actual executed prices.
+
+## Project Structure
+
+Exactly main.py, .env, requirements.txt and README.md.
+
+## README
+
+Explain debit spread payoff, maximum loss, maximum profit, breakeven, worked examples, charges, all functions, configuration, backtesting and AWS deployment.
+
+Include the complete Master Common Prompt and this strategy prompt.
+
+No additional files or folders. Never fabricate option prices or backtest results.
 
 ## **13. Bull Put Spread / Bear Call Spread**
 
+GITHUB REPOSITORY
 
+`13srp-ai-bull-put-bear-call-spread`
 
-Options strategy
+[Open GitHub repository](https://github.com/mynamerahulkumar/13srp-ai-bull-put-bear-call-spread?utm_source=chatgpt.com)
 
-15-minute timeframe
+# SRP AI – Strategy 13: Bull Put Spread and Bear Call Spread
 
+## GitHub Details
 
+Repository: 13srp-ai-bull-put-bear-call-spread\
+URL: [https://github.com/mynamerahulkumar/13srp-ai-bull-put-bear-call-spread](https://github.com/mynamerahulkumar/13srp-ai-bull-put-bear-call-spread)
 
-# Build Strategy 13: Bull Put Spread and Bear Call Spread Application
+## Objective
 
-Build a defined-risk credit spread options trading application using DhanHQ.
+Build an independent rule-based defined-risk credit spread options trading application using DhanHQ.
+
+Follow the complete SRP AI Master Common Prompt. Do not implement futures or naked short options.
 
 ## Market
 
-NIFTY, BANKNIFTY and eligible NSE stock options.
+- NIFTY options.
+- BANKNIFTY options.
+- Eligible NSE stock options.
 
-## Underlying Timeframe
+## Timeframe
 
-15-minute candles.
+15-minute underlying candles.
 
 ## Indicators
 
@@ -891,32 +1164,29 @@ NIFTY, BANKNIFTY and eligible NSE stock options.
 - RSI 14.
 - ADX 14.
 
-## Bull Put Spread
+## Bull Put Spread Entry
 
-Entry:
-
-1. Underlying price above EMA 20 and EMA 50.
-2. RSI above 55.
-3. Bullish price confirmation.
+1. Underlying price is above EMA 20 and EMA 50.
+2. RSI is above 55.
+3. Bullish price confirmation exists.
 4. Sell OTM PE.
-5. Buy a lower-strike protective PE of the same expiry.
+5. Buy a lower-strike protective PE with the same expiry.
+6. Short option absolute delta target: 0.15–0.25, where reliable data is available.
 
-Short option target absolute delta: 0.15–0.25, where reliable delta data is available.
+## Bear Call Spread Entry
 
-## Bear Call Spread
-
-Entry:
-
-1. Underlying price below EMA 20 and EMA 50.
-2. RSI below 45.
-3. Bearish price confirmation.
+1. Underlying price is below EMA 20 and EMA 50.
+2. RSI is below 45.
+3. Bearish price confirmation exists.
 4. Sell OTM CE.
-5. Buy a higher-strike protective CE of the same expiry.
+5. Buy a higher-strike protective CE with the same expiry.
+6. Short option absolute delta target: 0.15–0.25, where reliable data is available.
 
-## Risk and Exit
+## Risk Management
 
-- Calculate initial net credit and maximum defined loss.
-- Stop-loss: initial loss of 1.5 times the net credit, bounded by maximum defined spread loss.
+- Calculate initial net credit.
+- Calculate maximum defined loss.
+- Stop-loss: initial loss of 1.5 times net credit, bounded by maximum defined spread loss.
 - Target: 50% of initial net credit.
 - Exit before expiry using configurable time.
 - No naked short options.
@@ -925,31 +1195,52 @@ Entry:
 
 Underlying, expiry, delta range, spread width, EMA periods, RSI thresholds, credit target, stop-loss, capital and risk.
 
-Create exactly four files: main.py, .env, requirements.txt and README.md.
+## Execution
 
-Support BACKTEST, PAPER and LIVE. PAPER default; LIVE confirmation required.
+Implement BACKTEST, PAPER and LIVE. PAPER default. LIVE requires explicit confirmation.
 
-Read DhanHQ skill and verify order methods, margin and spread execution support. Handle partial fills, order rejections and safe recovery.
+## DhanHQ Integration
 
-Apply all common requirements. README must explain credit spread payoff, maximum loss, example calculations, charges, all functions and deployment. Include complete prompt. No extra files or folders.
+Verify order methods, margin and spread execution support.
+
+Handle partial fills, rejected orders, insufficient margin and safe recovery. Validate protective-leg execution before considering the spread safely established.
+
+## Project Structure
+
+Exactly main.py, .env, requirements.txt and README.md.
+
+## README
+
+Explain credit spread payoff, maximum loss, maximum profit, worked calculations, charges, all functions, configuration, backtesting and AWS deployment.
+
+Include the complete Master Common Prompt and this strategy prompt.
+
+No additional files or folders. Do not fabricate historical option data.
 
 ## **14. Iron Condor**
 
+GITHUB REPOSITORY
 
+`14srp-ai-iron-condor`
 
-Options strategy
+[Open GitHub repository](https://github.com/mynamerahulkumar/14srp-ai-iron-condor?utm_source=chatgpt.com)
 
-15-minute timeframe
+# SRP AI – Strategy 14: Iron Condor Options Trading
 
+## GitHub Details
 
+Repository: 14srp-ai-iron-condor\
+URL: [https://github.com/mynamerahulkumar/14srp-ai-iron-condor](https://github.com/mynamerahulkumar/14srp-ai-iron-condor)
 
-# Build Strategy 14: Iron Condor Options Trading Application
+## Objective
 
 Build an independent rule-based Iron Condor options trading application for NIFTY using DhanHQ.
 
+Follow the complete SRP AI Master Common Prompt. Do not implement futures.
+
 ## Market
 
-NIFTY index options. No futures.
+NIFTY index options.
 
 ## Timeframe
 
@@ -971,62 +1262,89 @@ NIFTY index options. No futures.
 4. All four option legs are liquid.
 5. Margin and maximum loss are within risk limits.
 
+Never fabricate historical IV observations.
+
 ## Four-Leg Structure
 
-- Sell OTM CE.
-- Buy farther OTM CE.
-- Sell OTM PE.
-- Buy farther OTM PE.
-- All four legs must use the same valid expiry.
+1. Sell OTM CE.
+2. Buy farther OTM CE.
+3. Sell OTM PE.
+4. Buy farther OTM PE.
+5. All four legs must use the same valid expiry.
 
-Short-leg absolute delta target: 0.15–0.20 where reliable delta data is available.
+Short-leg absolute delta target: 0.15–0.20 where reliable data is available.
 
-## Risk and Exit
+## Risk Management
 
 - Calculate initial net credit.
-- Calculate maximum loss on each side and for the entire structure.
+- Calculate maximum loss on each side and entire structure.
 - Stop-loss: 1.5 times initial net credit loss, bounded by defined maximum loss.
 - Target: 50% of initial net credit.
 - Exit before expiry.
 - No naked short positions.
 
-## Execution Safety
+## Four-Leg Execution Safety
 
-- Track all four legs individually.
-- Validate margin and payoff before entry.
-- Handle partial fills and rejected legs.
-- Implement safe recovery if only some legs execute.
-- Never assume simultaneous execution.
+1. Track all four legs individually.
+2. Validate margin and maximum possible loss before entry.
+3. Handle partial fills and rejected legs.
+4. Implement safe recovery if only some legs execute.
+5. Never assume simultaneous execution.
+6. Calculate P&L using actual executed prices and quantities.
+7. Safely close all legs.
 
 ## Configuration
 
 Underlying, expiry, short-leg delta, wing width, IV threshold, ADX threshold, stop-loss, target, capital and risk.
 
-Create exactly four files: main.py, .env, requirements.txt and README.md.
+## Execution
 
-Implement BACKTEST, PAPER and LIVE with PAPER default and explicit LIVE confirmation.
+Implement BACKTEST, PAPER and LIVE. PAPER default and explicit LIVE confirmation.
 
-Read DhanHQ skill and verify API capabilities. Never fabricate historical IV or option prices.
+## DhanHQ Integration
 
-Follow all common requirements. README must explain payoff, maximum loss, example calculations, charges, functions, backtesting and deployment. Include complete prompt. No extra files or folders.
+Verify API capabilities. Never fabricate historical IV, option prices or options-chain snapshots.
+
+Implement realistic trading charges, slippage, risk controls, order verification, recovery and logging.
+
+## Project Structure
+
+Exactly main.py, .env, requirements.txt and README.md.
+
+## README
+
+Explain Iron Condor structure, payoff, breakeven, maximum loss, example calculations, charges, all functions, configuration, backtesting limitations and AWS deployment.
+
+Include the complete Master Common Prompt and this strategy prompt.
+
+No additional files or folders.
 
 ## **15. Options Chain and Open Interest Strategy**
 
+GITHUB REPOSITORY
 
+`15srp-ai-options-chain-oi`
 
-Options strategy
+[Open GitHub repository](https://github.com/mynamerahulkumar/15srp-ai-options-chain-oi?utm_source=chatgpt.com)
 
-5-minute timeframe
+# SRP AI – Strategy 15: Options Chain and Open Interest Algo Trading
 
+## GitHub Details
 
+Repository: 15srp-ai-options-chain-oi\
+URL: [https://github.com/mynamerahulkumar/15srp-ai-options-chain-oi](https://github.com/mynamerahulkumar/15srp-ai-options-chain-oi)
 
-# Build Strategy 15: Options Chain and Open Interest Algo Trading Application
+## Objective
 
 Build an independent rule-based options-chain and open-interest trading application using DhanHQ.
 
+Follow the complete SRP AI Master Common Prompt. Do not implement futures.
+
 ## Market
 
-NIFTY, BANKNIFTY and eligible NSE stock options.
+- NIFTY options.
+- BANKNIFTY options.
+- Eligible NSE stock options.
 
 ## Underlying Timeframe
 
@@ -1069,61 +1387,165 @@ NIFTY, BANKNIFTY and eligible NSE stock options.
 - Configurable delta range.
 - Validate expiry, volume, OI, lot size and bid-ask spread.
 - Avoid stale or conflicting snapshots.
+- Validate timestamps of all market data.
 
 ## Risk Management
 
 - Stop-loss: 25% of entry premium.
 - Target: 40% of entry premium.
 - Exit on opposite signal.
-- Intraday exit by 15:15 IST.
+- Mandatory intraday exit by 15:15 IST.
 - Position sizing based on premium risk and actual lot size.
 
 ## Historical Data and Backtesting
 
-Only backtest using genuine historical options-chain snapshots and prices. If the broker does not provide sufficient historical OI data, clearly state that limitation. Do not reconstruct or fabricate historical OI values.
+Use only genuine historical options-chain snapshots and prices.
+
+If DhanHQ does not provide sufficient historical OI data, clearly report that limitation.
+
+Do not reconstruct or fabricate historical OI, PCR, IV or option prices.
+
+Clearly distinguish live market data, historical data, backtest data availability and paper trading data.
 
 ## Configuration
 
 Underlying, watchlist, snapshot interval, PCR thresholds, OI change thresholds, EMA period, VWAP settings, expiry, strike selection, delta range, stop-loss, target, capital and risk.
 
-Create exactly four files: main.py, .env, requirements.txt and README.md.
+## Execution
 
-Support BACKTEST, PAPER and LIVE, with PAPER default and explicit LIVE confirmation.
+Implement BACKTEST, PAPER and LIVE. PAPER default and explicit LIVE confirmation.
 
-Read the DhanHQ skill and relevant references. Use only documented APIs. Apply all common requirements for safety, execution, costs, logging, recovery, low-memory operation and AWS deployment.
+## DhanHQ Integration
 
-README must explain PCR, OI, example calculations, entry/exit logic, all functions, data limitations, backtesting and deployment. Include complete prompt. No additional files or folders.
+Read the DhanHQ Agent Skill and relevant references. Use documented API methods only.
 
-# **Important final instructions for all 15 applications**
+Implement:
 
-**Expected project structure**
+- Options-chain data validation.
+- PCR calculation.
+- OI change calculation.
+- Snapshot timestamp validation.
+- Duplicate snapshot prevention.
+- Stale data detection.
+- Signal generation.
+- Contract selection.
+- Risk management.
+- Premium-based position sizing.
+- Order verification and recovery.
 
-**Current project directory**
+## Project Structure
 
-`main.py`
+Exactly main.py, .env, requirements.txt and README.md.
 
-Complete application
+## README
 
-`.env`
+Explain PCR, OI, example calculations, entry/exit logic, all functions, data limitations, configuration, backtesting and AWS deployment.
 
-All configurations
+Include the complete Master Common Prompt and this complete strategy-specific prompt.
 
-`requirements.txt`
+No additional files or folders. Never fabricate historical OI or backtest results.
 
-Dependencies
+# **Final common instructions for all 15 repositories**
 
-`README.md`
+Use these instructions in addition to each strategy prompt.
 
-Documentation + full prompt
+# SRP AI – FINAL COMMON DEVELOPMENT INSTRUCTIONS
 
-**My recommended development order:**
+Apply the uploaded SRP AI Master Common Prompt to this repository.
 
-1. EMA Crossover – validate basic stock order execution.
-2. RSI Momentum and Supertrend – validate indicator-based signals.
-3. VWAP and ORB – validate intraday logic.
-4. MACD and Donchian – validate delivery/swing execution.
-5. Options buying strategies.
-6. Multi-leg options spreads and Iron Condor.
-7. Options-chain/OI strategy.
+## Mandatory project structure
 
-**One important rule:** Backtest first, then paper trade, and only consider live trading after verifying execution, costs, slippage, risk controls and recovery. A strategy that performs well in a backtest is not necessarily profitable in live markets.
+Create exactly:
+
+1. main.py
+2. .env
+3. requirements.txt
+4. README.md
+
+## Technical requirements
+
+- Python 3.10+.
+- DhanHQ API integration.
+- Lightweight dependencies.
+- AWS Linux VM deployment.
+- Approximately 1 GB RAM.
+- No machine learning.
+- No deep learning.
+- No LLM.
+- No predictive AI.
+- No futures.
+- No cryptocurrency trading.
+
+## Execution modes
+
+- BACKTEST.
+- PAPER (default).
+- LIVE (explicit confirmation mandatory).
+
+## Code quality
+
+- Complete working functions.
+- No pseudocode.
+- No unfinished TODOs.
+- Type hints where practical.
+- Proper exception handling.
+- Centralized configuration.
+- Logging and recovery.
+- No hardcoded strategy parameters.
+
+## README
+
+Include:
+
+- Project overview.
+- Complete Master Common Prompt.
+- Complete strategy-specific prompt.
+- Strategy explanation.
+- Indicator formulas.
+- Worked trading examples.
+- Function-by-function documentation.
+- .env configuration reference.
+- BACKTEST instructions.
+- PAPER instructions.
+- LIVE instructions.
+- Trading costs and P&L.
+- AWS deployment.
+- Troubleshooting.
+
+## Final verification
+
+Before completing development:
+
+1. Check all imports.
+2. Check every DhanHQ SDK call.
+3. Validate all configuration.
+4. Verify strategy calculations.
+5. Check position sizing.
+6. Verify risk management.
+7. Verify BACKTEST does not place real orders.
+8. Verify PAPER does not place real orders.
+9. Verify LIVE confirmation.
+10. Check order recovery.
+11. Check partial-fill handling.
+12. Check restart recovery.
+13. Run syntax validation.
+14. Confirm exactly four files exist.
+
+Never claim live trading has been tested unless it actually has been.
+
+Prioritize capital protection, execution reliability and correct calculations.
+
+Deliver the complete application, not just a code skeleton.
+
+## **Recommended implementation order**
+
+| Phase | Repositories | Focus                   |
+| ----- | ------------ | ----------------------- |
+| 1     | 01–04        | Basic equity strategies |
+| 2     | 05–06        | Intraday strategies     |
+| 3     | 07–08        | Swing trading           |
+| 4     | 09–11        | Options buying          |
+| 5     | 12–14        | Multi-leg options       |
+| 6     | 15           | Options chain and OI    |
+
+**My recommendation:** First complete and paper-test `01srp-ai-ema-crossover`. Once the DhanHQ integration, position sizing, order reconciliation and execution engine are validated, use the same engineering standards for the remaining 14 independent applications. Do not assume that a successful stock strategy implementation automatically validates the more complex options strategies.
