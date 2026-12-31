@@ -6,6 +6,12 @@ Build a complete, independent, configurable, rule-based algorithmic trading appl
 
 The strategy-specific requirements will be provided separately. Follow those strategy rules exactly while applying every common requirement in this prompt.
 
+## REQUIREMENT PRECEDENCE AND CONFLICT HANDLING
+
+The strategy-specific prompt defines the strategy's actual instruments, indicators, entry rules, exit rules, timeframes and strategy-specific limits. This master prompt defines the shared engineering, configuration, risk, broker-safety and documentation requirements.
+
+If a strategy-specific rule conflicts with a shared safety requirement, follow the safer shared safety requirement. If two strategy rules conflict or a required value is missing, do not guess: identify the conflict and ask for clarification or implement a clearly documented safe disablement. Do not add strategy signals, filters or trade types that the strategy-specific prompt did not request.
+
 Do not simplify, skip or ignore any requirement.
 
 ---
@@ -18,6 +24,8 @@ Support only:
 - NSE stock options.
 - NIFTY index options.
 - BANKNIFTY index options.
+
+The strategy-specific prompt is the authority for which of these instrument classes a particular application may trade. Do not enable an instrument class merely because it appears in this common prompt.
 
 Strict restrictions:
 
@@ -44,6 +52,7 @@ Mandatory instructions:
 1. Read the complete SKILL.md file.
 2. Read relevant reference documents.
 3. Inspect relevant examples.
+4. Record which documented SDK version and reference material the implementation relies on.
 4. Understand the supported SDK methods.
 5. Verify authentication and access-token handling.
 6. Verify historical candle retrieval.
@@ -62,9 +71,9 @@ If a required feature is unavailable, explain the limitation and implement a saf
 
 The DhanHQ skill is only a development-time reference. The generated application must run independently without requiring the skill directory.
 
-# 3. EXACTLY FOUR REQUIRED FILES
+# 3. EXACTLY FOUR DELIVERABLE FILES
 
-Create exactly these four files in the current project directory:
+Create exactly these four deliverable files in the current project directory:
 
 **1. main.py**
 - Complete application.
@@ -81,12 +90,14 @@ Create exactly these four files in the current project directory:
 
 **2. .env**
 - All configurable application parameters.
-- Dhan credentials.
+- Dhan credentials, supplied securely by the user.
 - Trading mode.
 - Capital and risk settings.
 - Strategy parameters.
-- Instrument settings.
+- Instrument settings, including user-selected stock symbols or option underlyings.
 - Execution settings.
+
+Never print, log, commit, expose or include actual credentials in README examples. Use placeholder values in documentation. Add `.env` to `.gitignore` guidance, but do not create a fifth file; the user must configure Git to ignore `.env` or exclude it before committing. If the four-file constraint prevents a `.gitignore`, explicitly warn the user not to commit `.env`.
 
 **3. requirements.txt**
 - Only necessary Python dependencies.
@@ -105,7 +116,7 @@ Create exactly these four files in the current project directory:
 - AWS deployment instructions.
 - Troubleshooting.
 
-Do not create any additional files, folders, Python modules, configuration files, test files or scripts.
+Do not create any additional source, configuration, test or script files or folders. Runtime-generated logs or state must not be silently added to the project root. If persistence is required, make its path configurable and explain that the application will create runtime data only when started; do not confuse runtime artifacts with the four deliverable files. If the execution environment cannot safely persist state without an additional file, explain the trade-off and fail safely rather than violating the deliverable constraint.
 
 Do not create a GitHub repository or assume a repository name.
 
@@ -120,8 +131,10 @@ The user must be able to change settings without modifying Python source code.
 ## A. Trading mode
 
 ```env
-TRADING_MODE=BACKTEST
+TRADING_MODE=PAPER
 ```
+
+PAPER is the safe default. The application must not silently change the configured mode. BACKTEST and PAPER must never call broker order-placement or order-modification methods.
 
 Supported values:
 
@@ -142,31 +155,56 @@ MAX_CONSECUTIVE_LOSSES=3
 MAX_TRADES_PER_DAY=5
 ```
 
-These are default examples, not mandatory values for every strategy.
+These are illustrative defaults, not recommendations or mandatory values for every strategy. Validate that percentages, quantities and limits are within sensible ranges. Clarify whether risk percentages are based on initial capital, current equity or available trading capital; use one consistent, documented basis.
+
+For multi-leg option positions, count the complete strategy structure as one position for strategy-level position limits while separately tracking each broker leg and its actual filled quantity.
 
 ## C. Instrument configuration
 
-Allow configuration of:
+Instrument selection must be configurable in `.env`; the user must not need to edit `main.py` just to change a stock symbol, options underlying, expiry preference or strike-selection preference.
 
-- NSE stock watchlist.
-- NIFTY options.
-- BANKNIFTY options.
-- Eligible stock options.
-- Specific symbols.
-- Expiry selection.
-- Strike selection.
-- ATM, ITM or OTM selection.
-- Lot size from verified instrument data.
-- Delta range where reliable data is available.
-- Minimum volume.
-- Minimum open interest.
-- Maximum bid-ask spread.
-- Maximum premium.
-- Maximum capital allocation.
+Support only the instrument classes allowed by the strategy-specific prompt. Provide relevant settings such as:
 
-Validate all instruments against current broker instrument information.
+```env
+# Equity strategies (use only when applicable)
+INSTRUMENT_TYPE=EQUITY
+STOCK_WATCHLIST=RELIANCE,HDFCBANK,ICICIBANK,INFY,TCS
+WATCHLIST_TYPE=CUSTOM
+# CUSTOM, NIFTY50, NIFTY100
 
-Never assume that an instrument, strike, expiry or lot size is valid.
+# Options strategies (use only when applicable)
+OPTIONS_UNDERLYING=NIFTY,BANKNIFTY
+STOCK_OPTIONS_WATCHLIST=RELIANCE,HDFCBANK
+OPTION_TYPE=BOTH
+# CE, PE, BOTH
+STRIKE_SELECTION=ATM
+# ATM, ITM, OTM
+STRIKE_DISTANCE=0
+EXPIRY_TYPE=WEEKLY
+# WEEKLY, MONTHLY, SPECIFIC
+SPECIFIC_EXPIRY=
+DELTA_FILTER_ENABLED=NO
+MIN_DELTA=0.25
+MAX_DELTA=0.60
+MIN_VOLUME=1000
+MIN_OPEN_INTEREST=5000
+MAX_BID_ASK_SPREAD_PERCENT=2.0
+
+# Selection policy
+INSTRUMENT_SELECTION_MODE=MANUAL
+# MANUAL or AUTO; MANUAL must be the default
+MAX_INSTRUMENTS_TO_SCAN=20
+```
+
+These are illustrative settings, not universal broker-valid values. Include only the variables relevant to the particular strategy in that application's `.env`; document every included variable and its accepted values.
+
+Validate every selected instrument against current, verified Dhan instrument data before requesting market data or placing an order. Resolve the current security ID, exchange segment, instrument type, expiry, strike, option type, lot size and tick size from verified instrument data. Never hardcode or guess security IDs, lot sizes, strikes, expiry dates or symbol formats.
+
+For AUTO selection, scan only the configured eligible universe, apply the strategy's filters, and display the selected instruments before trading. Never silently expand the universe or select instruments outside the user's configured scope. MANUAL selection is the default.
+
+For options strategies, validate expiry, tradability, liquidity, bid-ask spread, volume, open interest, premium and available margin. Use delta only if a genuine, current and documented data source provides it reliably; otherwise disable delta filtering and state that limitation. Do not infer delta from unavailable data.
+
+For multi-leg strategies, derive all legs from the same configured underlying and the expiry relationship required by the strategy. Validate every leg before entry. Do not assume that all legs can be filled atomically.
 
 ## D. Strategy configuration
 
@@ -486,6 +524,8 @@ Requirements:
 
 For options-chain strategies, verify that the required data is available before implementation. Never fabricate OI, IV, delta or historical option-chain information.
 
+Treat the underlying's candles and the option contract's quote/candle data as distinct datasets. Do not use an underlying price as a substitute for an option premium. Do not assume that historical option-chain snapshots, historical option premiums, Greeks or intraday OI history are available through DhanHQ. Verify each required dataset and its granularity. If a required dataset is unavailable, clearly identify the unavailable feature and do not present an incomplete or proxy-based test as a valid strategy backtest.
+
 # 11. CONFIGURATION VALIDATION
 
 At application startup:
@@ -507,7 +547,7 @@ Stop safely when a critical setting is invalid.
 
 # 12. LOGGING AND MONITORING
 
-Use Python logging with rotating file handlers.
+Use Python logging. Support console logging by default and optional bounded rotating-file logging at a configurable runtime path outside the four deliverable files. Do not create log files during code generation or validation.
 
 Log:
 
@@ -531,8 +571,9 @@ Log:
 Requirements:
 
 - Do not log credentials.
-- Keep logs bounded.
+- Keep logs bounded when file logging is enabled.
 - Configure log levels.
+- Make the log destination configurable; do not write logs into `.env` or overwrite source files.
 - Provide clear error messages.
 - Use graceful shutdown on SIGINT and SIGTERM.
 
@@ -743,7 +784,66 @@ Include solutions for:
 - Dependency installation.
 - Memory problems.
 
-# 16. DEVELOPMENT WORKFLOW
+# 16. MARKET SESSION, TIMEZONE AND DATA INTEGRITY
+
+Use Asia/Kolkata (IST) consistently for Indian market-session rules and display. Store and compare timestamps consistently, convert explicitly where needed, and handle daylight-independent IST session boundaries, weekends, exchange holidays, special sessions and broker data timestamps.
+
+Do not assume a candle is complete merely because it has arrived. Determine candle completion from its timestamp and configured timeframe. Prevent duplicate signal processing for the same completed candle. For daily strategies, use only completed daily candles and ensure that the current session's incomplete candle is excluded where the strategy requires prior-session values.
+
+Before trading, validate market-data freshness. Stop new entries when data is stale, missing, out of order, duplicated or inconsistent. Do not reuse stale prices for live order decisions. Make the maximum permitted data age configurable and document its units and default.
+
+# 17. LIVE-TRADING SAFETY AND OPERATIONAL LIMITS
+
+In addition to the safeguards above:
+
+1. Require an explicit startup confirmation in the terminal for LIVE mode, in addition to `TRADING_MODE=LIVE` and `LIVE_TRADING_CONFIRMATION=YES`. Do not make LIVE the default.
+2. Display the account/environment identity, strategy name, selected instruments, product type, risk limits and order settings before enabling live execution. Never display credentials.
+3. Provide a configurable kill switch that blocks new entries immediately. Define how open positions are managed when the kill switch is activated; do not assume that blocking entries automatically closes positions.
+4. Do not place orders outside configured trading hours unless a strategy-specific rule explicitly requires it and the broker supports it.
+5. Use broker-confirmed order IDs, order status, trade book and positions as the source of truth for live execution.
+6. Use idempotency/reconciliation logic to prevent duplicate orders after timeouts, restarts or uncertain responses. Never blindly retry an uncertain order.
+7. Enforce a maximum order value/quantity and maximum strategy exposure configurable in `.env`.
+8. Do not assume an order acknowledgement means execution. Manage only confirmed filled quantities and prices.
+9. For protective exits, verify the actual order state and remaining open quantity. If a protective order cannot be placed or verified, stop new entries and invoke the documented safe recovery procedure.
+10. Never promise that stop-loss orders guarantee a maximum loss; gaps, liquidity and slippage can cause worse execution.
+
+# 18. ENVIRONMENT FILE, CREDENTIALS AND DEPLOYMENT SAFETY
+
+The `.env` file is local configuration and must never be committed with real credentials. Use placeholder values in examples. Do not print tokens in startup summaries, exceptions or logs. Do not ask the user to paste credentials into chat or README.
+
+Use only authentication and token-refresh procedures explicitly documented by DhanHQ. Do not invent a refresh flow or assume tokens are permanent. If the user must manually renew a token, document that limitation and fail safely when authentication expires.
+
+The application must clearly distinguish:
+- Configuration values supplied by the user.
+- Values discovered from verified Dhan instrument data.
+- Live broker account values.
+- Estimates used for backtesting or paper trading.
+
+Do not silently substitute one category for another.
+
+# 19. TESTING AND ACCEPTANCE CHECKLIST
+
+Perform offline/static checks that do not place orders. Where broker credentials or market data are unavailable, state exactly which checks could not be performed. Do not claim live API integration, backtest validity or execution testing unless it was actually performed.
+
+At minimum, review:
+- Syntax and imports.
+- Missing or invalid environment variables.
+- Strategy signal calculations against hand-worked examples.
+- Completed-candle handling and no look-ahead bias.
+- Position sizing and risk-limit edge cases.
+- Trading-charge calculations and assumptions.
+- Instrument validation and invalid-symbol handling.
+- Duplicate-signal and duplicate-order protection.
+- Order timeout reconciliation.
+- Partial-fill and multi-leg recovery.
+- Restart reconciliation.
+- PAPER/BACKTEST isolation from real order methods.
+- LIVE confirmation and kill-switch behavior.
+- Data staleness and market-session handling.
+
+For BACKTEST and PAPER, prove by code-path review that real order-placement methods cannot be called. If a test cannot be run because a required dependency, credential, broker permission or dataset is missing, report it as NOT TESTED rather than PASS.
+
+# 20. DEVELOPMENT WORKFLOW
 
 Follow this sequence.
 
@@ -751,8 +851,9 @@ Follow this sequence.
 - Read the DhanHQ skill.
 - Read the strategy-specific prompt.
 - Identify all required APIs.
-- Identify data limitations.
-- Explain the planned implementation.
+- Identify data limitations, especially historical option data and Greeks.
+- Identify the instruments and configurable `.env` variables required by this strategy.
+- Explain the planned implementation and any unsupported requirements before coding.
 
 ## Phase 2: Design
 - Plan configuration.
